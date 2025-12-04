@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Aldy Surya Dharmawan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f0f0f;
+            min-height: 100vh;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        /* Animated Background Elements */
+        .background-decoration {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            animation: floatSlow 8s ease-in-out infinite;
+        }
+
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .circle-3 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 50%;
+            animation-delay: 4s;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Walking Cat */
+        .walking-cat {
+            position: fixed;
+            bottom: 0;
+            left: -150px;
+            width: 120px;
+            height: 80px;
+            z-index: 9998;
+            animation: walkCat 30s linear infinite;
+            pointer-events: none;
+            transform-origin: bottom center;
+        }
+
+        .cat-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform: scale(1);
+        }
+
+        .cat-head {
+            position: absolute;
+            width: 40px;
+            height: 35px;
+            background: #ff9800;
+            border-radius: 50% 50% 45% 45%;
+            top: 10px;
+            right: 15px;
+        }
+
+        .cat-ear {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 15px solid #ff9800;
+            top: -10px;
+        }
+
+        .cat-ear.left {
+            left: 5px;
+        }
+
+        .cat-ear.right {
+            right: 5px;
+        }
+
+        .cat-eye {
+            position: absolute;
+            width: 6px;
+            height: 8px;
+            background: #000;
+            border-radius: 50%;
+            top: 12px;
+            animation: blink 3s infinite;
+        }
+
+        .cat-eye.left {
+            left: 8px;
+        }
+
+        .cat-eye.right {
+            right: 8px;
+        }
+
+        @keyframes blink {
+            0%, 96%, 100% {
+                height: 8px;
+            }
+            98% {
+                height: 1px;
+            }
+        }
+
+        .cat-nose {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #d84315;
+            border-radius: 50%;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cat-torso {
+            position: absolute;
+            width: 60px;
+            height: 40px;
+            background: #ff9800;
+            border-radius: 50%;
+            bottom: 15px;
+            left: 20px;
+        }
+
+        .cat-tail {
+            position: absolute;
+            width: 45px;
+            height: 8px;
+            background: #ff9800;
+            border-radius: 4px;
+            bottom: 30px;
+            left: 0;
+            transform-origin: right;
+            animation: wiggle 1s ease-in-out infinite;
+        }
+
+        .cat-leg {
+            position: absolute;
+            width: 8px;
+            height: 25px;
+            background: #ff9800;
+            border-radius: 4px;
+            bottom: 0;
+        }
+
+        .cat-leg.front-left {
+            left: 50px;
+            animation: walkLeg 0.4s infinite;
+        }
+
+        .cat-leg.front-right {
+            left: 62px;
+            animation: walkLeg 0.4s infinite 0.2s;
+        }
+
+        .cat-leg.back-left {
+            left: 25px;
+            animation: walkLeg 0.4s infinite 0.1s;
+        }
+
+        .cat-leg.back-right {
+            left: 37px;
+            animation: walkLeg 0.4s infinite 0.3s;
+        }
+
+        @keyframes walkLeg {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(25deg);
+            }
+        }
+
+        /* Floating Icons */
+        .floating-icon {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0.6;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatIcon 8s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-40px) rotate(180deg);
+            }
+        }
+
+        .icon-1 {
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .icon-2 {
+            top: 70%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .icon-3 {
+            top: 40%;
+            left: 80%;
+            animation-delay: 4s;
+        }
+
+        /* Black and White Cat */
+        .cat-bw {
+            position: fixed;
+            bottom: 10%;
+            right: -150px;
+            width: 100px;
+            height: 70px;
+            z-index: 9997;
+            animation: walkCatReverse 35s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes walkCatReverse {
+            0% {
+                right: -150px;
+                transform: scaleX(-1);
+            }
+            48% {
+                transform: scaleX(-1);
+            }
+            50% {
+                right: 100%;
+                transform: scaleX(-1);
+            }
+            52% {
+                transform: scaleX(1);
+            }
+            98% {
+                transform: scaleX(1);
+            }
+            100% {
+                right: -150px;
+                transform: scaleX(1);
+            }
+        }
+
+        .cat-bw .cat-head {
+            background: linear-gradient(90deg, #000 50%, #fff 50%);
+        }
+
+        .cat-bw .cat-torso {
+            background: linear-gradient(90deg, #000 50%, #fff 50%);
+        }
+
+        .cat-bw .cat-tail {
+            background: #000;
+        }
+
+        .cat-bw .cat-leg {
+            background: linear-gradient(180deg, #000 50%, #fff 50%);
+        }
+
+        .cat-bw .cat-ear {
+            border-bottom-color: #000;
+        }
+
+        /* Black Cat */
+        .cat-black {
+            position: fixed;
+            top: 30%;
+            left: -150px;
+            width: 90px;
+            height: 65px;
+            z-index: 9996;
+            animation: walkCatSlow 40s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes walkCatSlow {
+            0% {
+                left: -150px;
+                transform: scaleX(1);
+            }
+            48% {
+                transform: scaleX(1);
+            }
+            50% {
+                left: 100%;
+                transform: scaleX(1);
+            }
+            52% {
+                transform: scaleX(-1);
+            }
+            98% {
+                transform: scaleX(-1);
+            }
+            100% {
+                left: -150px;
+                transform: scaleX(-1);
+            }
+        }
+
+        .cat-black .cat-head {
+            background: #1a1a1a;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .cat-black .cat-torso {
+            background: #1a1a1a;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .cat-black .cat-tail {
+            background: #1a1a1a;
+        }
+
+        .cat-black .cat-leg {
+            background: #1a1a1a;
+        }
+
+        .cat-black .cat-ear {
+            border-bottom-color: #1a1a1a;
+        }
+
+        .cat-black .cat-eye {
+            background: #ffeb3b;
+            box-shadow: 0 0 5px #ffeb3b;
+        }
+
+        /* Sitting Cats in Background */
+        .sitting-cat {
+            position: fixed;
+            width: 60px;
+            height: 70px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.4;
+            animation: sittingIdle 3s ease-in-out infinite;
+        }
+
+        @keyframes sittingIdle {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-5px) scale(1.02);
+            }
+        }
+
+        .sitting-cat-1 {
+            top: 20%;
+            right: 8%;
+            animation-delay: 0s;
+        }
+
+        .sitting-cat-2 {
+            bottom: 25%;
+            left: 5%;
+            animation-delay: 1.5s;
+        }
+
+        .sitting-cat-3 {
+            top: 60%;
+            right: 25%;
+            animation-delay: 3s;
+        }
+
+        .sitting-cat .sit-head {
+            position: relative;
+            width: 35px;
+            height: 30px;
+            background: #666;
+            border-radius: 50% 50% 45% 45%;
+            margin: 0 auto;
+        }
+
+        .sitting-cat .sit-ear {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 12px solid #666;
+            top: -8px;
+        }
+
+        .sitting-cat .sit-ear.left {
+            left: 3px;
+        }
+
+        .sitting-cat .sit-ear.right {
+            right: 3px;
+        }
+
+        .sitting-cat .sit-body {
+            width: 45px;
+            height: 35px;
+            background: #666;
+            border-radius: 50%;
+            margin: -5px auto 0;
+        }
+
+        .sitting-cat .sit-tail {
+            position: absolute;
+            width: 30px;
+            height: 6px;
+            background: #666;
+            border-radius: 3px;
+            bottom: 10px;
+            right: -15px;
+            transform-origin: left;
+            animation: tailSwing 2s ease-in-out infinite;
+        }
+
+        @keyframes tailSwing {
+            0%, 100% {
+                transform: rotate(10deg);
+            }
+            50% {
+                transform: rotate(-10deg);
+            }
+        }
+
+        /* Stars */
+        .star {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 3px white;
+            animation: twinkle 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+
+        /* Floating Hearts */
+        .floating-heart {
+            position: fixed;
+            font-size: 20px;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatUp 10s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-1000px) rotate(360deg);
+            }
+        }
+
+        /* Butterflies */
+        .butterfly {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            z-index: 1;
+            pointer-events: none;
+            animation: flyButterfly 15s ease-in-out infinite;
+        }
+
+        @keyframes flyButterfly {
+            0%, 100% {
+                left: -50px;
+                top: 20%;
+            }
+            25% {
+                left: 30%;
+                top: 40%;
+            }
+            50% {
+                left: 70%;
+                top: 60%;
+            }
+            75% {
+                left: 50%;
+                top: 30%;
+            }
+        }
+
+        .butterfly::before,
+        .butterfly::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            border-radius: 50% 50% 0 50%;
+            animation: flapWings 0.3s ease-in-out infinite;
+        }
+
+        .butterfly::before {
+            left: 0;
+            transform-origin: right;
+        }
+
+        .butterfly::after {
+            right: 0;
+            transform-origin: left;
+            transform: scaleX(-1);
+        }
+
+        @keyframes flapWings {
+            0%, 100% {
+                transform: rotateY(0deg);
+            }
+            50% {
+                transform: rotateY(60deg);
+            }
+        }
+
+        /* Clouds */
+        .cloud {
+            position: fixed;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud::before {
+            width: 50px;
+            height: 50px;
+            top: 0;
+            left: 10px;
+        }
+
+        .cloud::after {
+            width: 60px;
+            height: 40px;
+            top: 15px;
+            left: 30px;
+        }
+
+        .cloud-body {
+            width: 80px;
+            height: 30px;
+            background: white;
+            border-radius: 15px;
+            position: relative;
+            top: 20px;
+        }
+
+        .cloud-1 {
+            top: 10%;
+            animation: moveCloud 40s linear infinite;
+        }
+
+        .cloud-2 {
+            top: 50%;
+            animation: moveCloud 50s linear infinite;
+            animation-delay: -10s;
+        }
+
+        .cloud-3 {
+            top: 75%;
+            animation: moveCloud 45s linear infinite;
+            animation-delay: -25s;
+        }
+
+        @keyframes moveCloud {
+            from {
+                left: -150px;
+            }
+            to {
+                left: 100%;
+            }
+        }
+
+        /* Bouncing Balls */
+        .bouncing-ball {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+            animation: bounceBall 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceBall {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-100px);
+            }
+        }
+
+        .ball-1 {
+            background: radial-gradient(circle at 30% 30%, #667eea, #764ba2);
+            top: 60%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .ball-2 {
+            background: radial-gradient(circle at 30% 30%, #f093fb, #f5576c);
+            top: 40%;
+            left: 85%;
+            animation-delay: 0.5s;
+        }
+
+        .ball-3 {
+            background: radial-gradient(circle at 30% 30%, #4facfe, #00f2fe);
+            top: 80%;
+            left: 60%;
+            animation-delay: 1s;
+        }
+
+        /* Shooting Stars */
+        .shooting-star {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: white;
+            box-shadow: 0 0 5px white;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes shootingStar {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-300px, 300px);
+                opacity: 0;
+            }
+        }
+
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, white, transparent);
+            transform-origin: left;
+        }
+
+        /* Paw Prints */
+        .paw-print {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.2;
+            animation: fadePaw 5s ease-in-out infinite;
+        }
+
+        @keyframes fadePaw {
+            0%, 100% {
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .paw-pad {
+            position: absolute;
+            background: #666;
+            border-radius: 50%;
+        }
+
+        .paw-main {
+            width: 20px;
+            height: 25px;
+            bottom: 0;
+            left: 10px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+
+        .paw-toe {
+            width: 10px;
+            height: 12px;
+        }
+
+        .paw-toe-1 {
+            top: 0;
+            left: 3px;
+        }
+
+        .paw-toe-2 {
+            top: 0;
+            left: 15px;
+        }
+
+        .paw-toe-3 {
+            top: 5px;
+            left: 27px;
+        }
+
+        .paw-toe-4 {
+            top: 5px;
+            left: -9px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes walkCat {
+            0% {
+                left: -150px;
+                transform: scaleX(1);
+            }
+            48% {
+                transform: scaleX(1);
+            }
+            50% {
+                left: 100%;
+                transform: scaleX(1);
+            }
+            52% {
+                transform: scaleX(-1);
+            }
+            98% {
+                transform: scaleX(-1);
+            }
+            100% {
+                left: -150px;
+                transform: scaleX(-1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(5deg);
+            }
+            75% {
+                transform: rotate(-5deg);
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #ffffff;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: linear-gradient(-45deg, #ffffff, #f8f9fa, #ffffff, #fafafa);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #0f0f0f;
+            padding: 80px 40px;
+            text-align: center;
+            border-bottom: 1px solid #e5e5e5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        header p {
+            font-size: 1.15em;
+            color: #666;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.85em;
+        }
+
+        .content {
+            padding: 60px 80px;
+            background: #fafafa;
+        }
+
+        .section {
+            margin-bottom: 80px;
+            padding: 50px;
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e5e5e5;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: slideIn 0.8s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, #667eea, #764ba2);
+            transition: height 0.4s ease;
+        }
+
+        .section:hover::before {
+            height: 100%;
+        }
+
+        .section:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .section:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .section:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            border-color: #0f0f0f;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            color: #0f0f0f;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .section h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .section-content {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .photo-container {
+            flex: 0 0 400px;
+            text-align: center;
+        }
+
+        /* Photo Grid Layout */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .photo-grid img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .photo-grid.single {
+            grid-template-columns: 1fr;
+        }
+
+        .photo-grid.single img {
+            height: 400px;
+        }
+
+        .photo-container img {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 5px solid white;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .photo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Gallery Slider Styles */
+        .gallery-slider {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e5e5;
+            transition: all 0.4s ease;
+            margin: 0 auto;
+        }
+
+        .gallery-slider:hover {
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .gallery-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .gallery-slider img.active {
+            opacity: 1;
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+            position: relative;
+        }
+
+        .slider-dot.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: scale(1.3);
+            border-color: transparent;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+
+        .slider-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            z-index: 10;
+            transition: all 0.2s ease;
+            color: #0f0f0f;
+        }
+
+        .slider-arrow:hover {
+            background: #0f0f0f;
+            color: white;
+            border-color: #0f0f0f;
+            transform: translateY(-50%);
+        }
+
+        .slider-arrow.prev {
+            left: 10px;
+        }
+
+        .slider-arrow.next {
+            right: 10px;
+        }
+
+        .photo-label {
+            margin-top: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .description {
+            flex: 1;
+            line-height: 1.9;
+            font-size: 1.05em;
+            color: #4a4a4a;
+            min-width: 300px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .description p {
+            margin-bottom: 20px;
+        }
+
+        .description strong {
+            color: #0f0f0f;
+            font-weight: 600;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 24px;
+            background: #fafafa;
+            padding: 24px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-list::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .info-list:hover::before {
+            left: 100%;
+        }
+
+        .info-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        .info-list li:hover {
+            padding-left: 10px;
+            color: #667eea;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list strong {
+            color: #0f0f0f;
+            margin-right: 12px;
+            font-weight: 600;
+            min-width: 140px;
+            display: inline-block;
+        }
+
+        footer {
+            background: #0f0f0f;
+            color: #999;
+            text-align: center;
+            padding: 40px;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            .content {
+                padding: 40px 24px;
+            }
+
+            .section {
+                padding: 30px 24px;
+                margin-bottom: 40px;
+            }
+
+            .section-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .photo-container {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+
+            .photo-grid img {
+                height: 280px;
+            }
+
+            .photo-grid.single img {
+                height: 350px;
+            }
+
+            header {
+                padding: 60px 24px;
+            }
+
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            header h1::after {
+                bottom: -8px;
+                width: 40px;
+                height: 3px;
+            }
+
+            .gallery-slider {
+                max-width: 100%;
+                height: 300px;
+                border-radius: 16px;
+            }
+
+            .gallery-slider img {
+                object-fit: cover;
+                object-position: center;
+            }
+
+            .section h2 {
+                font-size: 1.6em;
+                padding-left: 25px;
+            }
+
+            .section h2::before {
+                width: 15px;
+                height: 15px;
+            }
+
+            .description {
+                font-size: 1em;
+                min-width: 100%;
+            }
+
+            .info-list {
+                padding: 20px;
+            }
+
+            .info-list strong {
+                min-width: 100px;
+                display: block;
+                margin-bottom: 5px;
+            }
+
+            /* Hide some decorative elements on mobile */
+            .floating-circle {
+                display: none;
+            }
+
+            .floating-icon {
+                font-size: 20px;
+            }
+
+            .star {
+                width: 2px;
+                height: 2px;
+            }
+
+            /* Reduce number of cats on mobile */
+            .cat-black,
+            .sitting-cat-2,
+            .sitting-cat-3 {
+                display: none;
+            }
+
+            /* Scale down butterflies */
+            .butterfly {
+                width: 20px;
+                height: 20px;
+            }
+
+            /* Hide some heavy animations */
+            .cloud,
+            .bouncing-ball,
+            .paw-print {
+                display: none;
+            }
+
+            /* Smaller cats for mobile */
+            .walking-cat {
+                width: 100px;
+                height: 66px;
+                transform: scale(1);
+            }
+
+            .cat-body {
+                transform: scale(1);
+            }
+
+            .cat-head {
+                width: 40px !important;
+                height: 35px !important;
+            }
+
+            .cat-torso {
+                width: 60px !important;
+                height: 40px !important;
+            }
+
+            .sitting-cat {
+                width: 50px;
+                height: 60px;
+            }
+
+            .sitting-cat .sit-head {
+                width: 30px;
+                height: 25px;
+            }
+
+            .sitting-cat .sit-body {
+                width: 40px;
+                height: 30px;
+            }
+
+            /* Disable parallax on mobile for performance */
+            .background-decoration {
+                position: absolute;
+            }
+
+            /* Simplify footer */
+            footer {
+                padding: 30px 20px;
+                font-size: 0.85em;
+            }
+
+            /* Reduce particle count handled by JS */
+            .particle:nth-child(n+15) {
+                display: none;
+            }
+
+            /* Make sure container doesn't overflow */
+            .container {
+                max-width: 100%;
+                margin: 0;
+            }
+
+            /* Adjust slider arrows */
+            .slider-arrow {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+
+            .slider-arrow.prev {
+                left: 5px;
+            }
+
+            .slider-arrow.next {
+                right: 5px;
+            }
+
+            /* Smaller dots */
+            .slider-dot {
+                width: 10px;
+                height: 10px;
+            }
+
+            /* Reduce floating hearts */
+            .floating-heart {
+                font-size: 16px;
+            }
+
+            /* Hide shooting stars on mobile */
+            .shooting-star {
+                display: none;
+            }
+        }
+
+        /* Very small screens */
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            header p {
+                font-size: 0.95em;
+            }
+
+            .section {
+                padding: 20px 16px;
+                margin-bottom: 30px;
+            }
+
+            .section h2 {
+                font-size: 1.4em;
+                padding-left: 20px;
+            }
+
+            .content {
+                padding: 30px 16px;
+            }
+
+            .gallery-slider {
+                height: 250px;
+                border-radius: 12px;
+            }
+
+            .gallery-slider img {
+                object-fit: cover;
+                object-position: center;
+            }
+
+            /* Optimize cats for very small screens */
+            .walking-cat {
+                width: 80px;
+                height: 53px;
+            }
+
+            .cat-head {
+                width: 32px !important;
+                height: 28px !important;
+            }
+
+            .cat-torso {
+                width: 48px !important;
+                height: 32px !important;
+            }
+
+            .cat-tail {
+                width: 36px !important;
+            }
+
+            .cat-leg {
+                width: 6px !important;
+                height: 20px !important;
+            }
+
+            .description {
+                font-size: 0.95em;
+            }
+
+            .info-list {
+                padding: 16px;
+                font-size: 0.9em;
+            }
+
+            /* Further reduce animations */
+            .butterfly,
+            .floating-heart,
+            .cat-bw {
+                display: none;
+            }
+
+            /* Only keep main walking cat */
+            .walking-cat {
+                width: 60px;
+                height: 45px;
+            }
+
+            .sitting-cat-1 {
+                width: 30px;
+                height: 40px;
+            }
+
+            /* Minimal icons */
+            .floating-icon {
+                font-size: 16px;
+            }
+
+            /* Hide most stars */
+            .star:nth-child(n+4) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-decoration">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+        <div class="particles" id="particles"></div>
+        
+        <!-- Floating Icons -->
+        <div class="floating-icon icon-1">🏍️</div>
+        <div class="floating-icon icon-2">🐱</div>
+        <div class="floating-icon icon-3">💻</div>
+
+        <!-- Stars -->
+        <div class="star" style="top: 10%; left: 15%;"></div>
+        <div class="star" style="top: 25%; left: 75%; animation-delay: 1s;"></div>
+        <div class="star" style="top: 45%; left: 25%; animation-delay: 2s;"></div>
+        <div class="star" style="top: 65%; left: 85%; animation-delay: 0.5s;"></div>
+        <div class="star" style="top: 80%; left: 40%; animation-delay: 1.5s;"></div>
+        <div class="star" style="top: 15%; left: 90%; animation-delay: 2.5s;"></div>
+        <div class="star" style="top: 55%; left: 10%; animation-delay: 0.8s;"></div>
+        <div class="star" style="top: 35%; left: 95%; animation-delay: 1.8s;"></div>
+
+        <!-- Floating Hearts -->
+        <div class="floating-heart" style="left: 20%; animation-delay: 0s;">💖</div>
+        <div class="floating-heart" style="left: 60%; animation-delay: 3s;">💝</div>
+        <div class="floating-heart" style="left: 80%; animation-delay: 6s;">💗</div>
+
+        <!-- Bouncing Balls -->
+        <div class="bouncing-ball ball-1"></div>
+        <div class="bouncing-ball ball-2"></div>
+        <div class="bouncing-ball ball-3"></div>
+
+        <!-- Clouds -->
+        <div class="cloud cloud-1">
+            <div class="cloud-body"></div>
+        </div>
+        <div class="cloud cloud-2">
+            <div class="cloud-body"></div>
+        </div>
+        <div class="cloud cloud-3">
+            <div class="cloud-body"></div>
+        </div>
+
+        <!-- Paw Prints -->
+        <div class="paw-print" style="top: 20%; left: 30%; animation-delay: 0s;">
+            <div class="paw-pad paw-main"></div>
+            <div class="paw-pad paw-toe paw-toe-1"></div>
+            <div class="paw-pad paw-toe paw-toe-2"></div>
+            <div class="paw-pad paw-toe paw-toe-3"></div>
+            <div class="paw-pad paw-toe paw-toe-4"></div>
+        </div>
+        <div class="paw-print" style="top: 50%; left: 70%; animation-delay: 2s;">
+            <div class="paw-pad paw-main"></div>
+            <div class="paw-pad paw-toe paw-toe-1"></div>
+            <div class="paw-pad paw-toe paw-toe-2"></div>
+            <div class="paw-pad paw-toe paw-toe-3"></div>
+            <div class="paw-pad paw-toe paw-toe-4"></div>
+        </div>
+        <div class="paw-print" style="top: 75%; left: 20%; animation-delay: 4s;">
+            <div class="paw-pad paw-main"></div>
+            <div class="paw-pad paw-toe paw-toe-1"></div>
+            <div class="paw-pad paw-toe paw-toe-2"></div>
+            <div class="paw-pad paw-toe paw-toe-3"></div>
+            <div class="paw-pad paw-toe paw-toe-4"></div>
+        </div>
+    </div>
+
+    <!-- Butterflies -->
+    <div class="butterfly" style="animation-delay: 0s;"></div>
+    <div class="butterfly" style="animation-delay: 5s; animation-duration: 18s;"></div>
+    <div class="butterfly" style="animation-delay: 10s; animation-duration: 20s;"></div>
+
+    <!-- Shooting Stars -->
+    <div class="shooting-star" id="shootingStar1" style="top: 10%; right: 10%;"></div>
+    <div class="shooting-star" id="shootingStar2" style="top: 30%; right: 30%;"></div>
+    <div class="shooting-star" id="shootingStar3" style="top: 50%; right: 20%;"></div>
+
+    <!-- Walking Cat -->
+    <div class="walking-cat">
+        <div class="cat-body">
+            <div class="cat-head">
+                <div class="cat-ear left"></div>
+                <div class="cat-ear right"></div>
+                <div class="cat-eye left"></div>
+                <div class="cat-eye right"></div>
+                <div class="cat-nose"></div>
+            </div>
+            <div class="cat-torso"></div>
+            <div class="cat-tail"></div>
+            <div class="cat-leg front-left"></div>
+            <div class="cat-leg front-right"></div>
+            <div class="cat-leg back-left"></div>
+            <div class="cat-leg back-right"></div>
+        </div>
+    </div>
+
+    <!-- Black and White Cat -->
+    <div class="walking-cat cat-bw">
+        <div class="cat-body">
+            <div class="cat-head">
+                <div class="cat-ear left"></div>
+                <div class="cat-ear right"></div>
+                <div class="cat-eye left"></div>
+                <div class="cat-eye right"></div>
+                <div class="cat-nose"></div>
+            </div>
+            <div class="cat-torso"></div>
+            <div class="cat-tail"></div>
+            <div class="cat-leg front-left"></div>
+            <div class="cat-leg front-right"></div>
+            <div class="cat-leg back-left"></div>
+            <div class="cat-leg back-right"></div>
+        </div>
+    </div>
+
+    <!-- Black Cat -->
+    <div class="walking-cat cat-black">
+        <div class="cat-body">
+            <div class="cat-head">
+                <div class="cat-ear left"></div>
+                <div class="cat-ear right"></div>
+                <div class="cat-eye left"></div>
+                <div class="cat-eye right"></div>
+                <div class="cat-nose"></div>
+            </div>
+            <div class="cat-torso"></div>
+            <div class="cat-tail"></div>
+            <div class="cat-leg front-left"></div>
+            <div class="cat-leg front-right"></div>
+            <div class="cat-leg back-left"></div>
+            <div class="cat-leg back-right"></div>
+        </div>
+    </div>
+
+    <!-- Sitting Cats -->
+    <div class="sitting-cat sitting-cat-1">
+        <div class="sit-head">
+            <div class="sit-ear left"></div>
+            <div class="sit-ear right"></div>
+        </div>
+        <div class="sit-body"></div>
+        <div class="sit-tail"></div>
+    </div>
+
+    <div class="sitting-cat sitting-cat-2">
+        <div class="sit-head">
+            <div class="sit-ear left"></div>
+            <div class="sit-ear right"></div>
+        </div>
+        <div class="sit-body">
+            <div class="sit-tail"></div>
+        </div>
+    </div>
+
+    <div class="sitting-cat sitting-cat-3">
+        <div class="sit-head">
+            <div class="sit-ear left"></div>
+            <div class="sit-ear right"></div>
+        </div>
+        <div class="sit-body">
+            <div class="sit-tail"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Portofolio Saya</h1>
+            <p>Aldy Surya Dharmawan</p>
+        </header>
+
+        <div class="content">
+            <!-- Profil Section -->
+            <div class="section">
+                <h2>Tentang Saya</h2>
+                <div class="section-content">
+                    <div class="photo-container">
+                        <div class="photo-grid">
+                            <img src="https://drive.google.com/thumbnail?id=1weT7OZhGOolG2UVifTOSjheer7fx_7Te&sz=w1000" alt="Foto Aldy Surya Dharmawan">
+                            <img src="https://drive.google.com/thumbnail?id=1xSOCFDQED7CzCFFtVBK2yo6JEQzPtXWc&sz=w1000" alt="Foto Aldy Surya Dharmawan">
+                        </div>
+                        <div class="photo-label">Foto Saya</div>
+                    </div>
+                    <div class="description">
+                        <p>Halo! Nama saya <strong>Aldy Surya Dharmawan</strong>, mahasiswa jurusan Sistem Informasi angkatan 2023.</p>
+                        <ul class="info-list">
+                            <li><strong>Nama:</strong> Aldy Surya Dharmawan</li>
+                            <li><strong>Jurusan:</strong> Sistem Informasi</li>
+                            <li><strong>Angkatan:</strong> 2023</li>
+                            <li><strong>Tinggi:</strong> 178 cm</li>
+                            <li><strong>Berat Badan:</strong> 80 kg</li>
+                            <li><strong>Kegemaran:</strong> Suka kucing 🐱</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Branding Section -->
+            <div class="section">
+                <h2>Brand Saya</h2>
+                <div class="section-content">
+                    <div class="photo-container">
+                        <div class="photo-grid">
+                            <img src="https://drive.google.com/thumbnail?id=1hesmWtLdUcxFYVUEXc5emnBZi6oTLXUp&sz=w1000" alt="Brand Noctive">
+                            <img src="https://drive.google.com/thumbnail?id=1BLQKiiKmX4DD-NZxmHDtjBylIOAHUG-g&sz=w1000" alt="Brand Noctive">
+                        </div>
+                        <div class="photo-label">Branding</div>
+                    </div>
+                    <div class="description">
+                        <p>Ini adalah produk brand saya yang bernama <strong>NOCTIVE</strong>.</p>
+                        <p>Saya membangun brand ini sejak bulan Maret dengan penuh semangat dan dedikasi. Meskipun saat ini sedang berhenti operasional karena beberapa kendala dan masalah, saya tidak menyerah.</p>
+                        <p>Brand NOCTIVE sedang dalam proses revitalisasi dan diusahakan untuk berdiri kembali lebih kuat dari sebelumnya. Ini adalah bagian dari perjalanan entrepreneurship saya yang penuh pembelajaran dan pengalaman berharga.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hobi Section -->
+            <div class="section">
+                <h2>Hobi Saya</h2>
+                <div class="section-content">
+                    <div class="photo-container">
+                        <div class="photo-grid">
+                            <img src="https://drive.google.com/thumbnail?id=1qWkDQzBY9Wxeayd52rRvqo0tZbRiFz7m&sz=w1000" alt="Hobi Motoran">
+                            <img src="https://drive.google.com/thumbnail?id=1lpk8FxB35dwcZZeDs34YL7idTL4nnrbH&sz=w1000" alt="Hobi Motoran">
+                        </div>
+                        <div class="photo-label">Hobi</div>
+                    </div>
+                    <div class="description">
+                        <p>Saya memiliki hobi yang sangat saya cintai, yaitu <strong>motoran</strong>! 🏍️</p>
+                        <p>Motor adalah sebagian dari hidup saya. Bukan sekadar alat transportasi, tetapi juga passion yang memberikan kebebasan dan kebahagiaan tersendiri.</p>
+                        <p>Setiap kali berkendara, saya merasakan adrenalin dan ketenangan yang sulit dijelaskan dengan kata-kata. Motor mengajarkan saya tentang tanggung jawab, keterampilan, dan cara menikmati perjalanan hidup dengan lebih bermakna.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 Aldy Surya Dharmawan. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create Floating Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            // Reduce particles on mobile
+            const isMobile = window.innerWidth <= 768;
+            const particleCount = isMobile ? 10 : 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Mouse trail effect - disabled on mobile for performance
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', function(e) {
+                const trail = document.createElement('div');
+                trail.className = 'mouse-trail';
+                trail.style.cssText = `
+                    position: fixed;
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    background: linear-gradient(135deg, rgba(102, 126, 234, 0.4), rgba(118, 75, 162, 0.4));
+                    pointer-events: none;
+                    z-index: 9999;
+                    left: ${e.clientX}px;
+                    top: ${e.clientY}px;
+                    animation: fadeOut 1s ease-out forwards;
+                `;
+                document.body.appendChild(trail);
+                
+                setTimeout(() => trail.remove(), 1000);
+            });
+        }
+
+        // Fade out animation for mouse trail
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: scale(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Gallery Slider Functionality
+        let currentSlides = {
+            profileGallery: 0,
+            brandGallery: 0,
+            hobbyGallery: 0
+        };
+
+        function changeSlide(galleryId, direction) {
+            const gallery = document.getElementById(galleryId);
+            const images = gallery.querySelectorAll('img');
+            const dots = gallery.querySelectorAll('.slider-dot');
+            
+            // Remove active class
+            images[currentSlides[galleryId]].classList.remove('active');
+            dots[currentSlides[galleryId]].classList.remove('active');
+            
+            // Calculate new slide
+            currentSlides[galleryId] += direction;
+            
+            // Loop around
+            if (currentSlides[galleryId] >= images.length) {
+                currentSlides[galleryId] = 0;
+            } else if (currentSlides[galleryId] < 0) {
+                currentSlides[galleryId] = images.length - 1;
+            }
+            
+            // Add active class to new slide
+            images[currentSlides[galleryId]].classList.add('active');
+            dots[currentSlides[galleryId]].classList.add('active');
+        }
+
+        function goToSlide(galleryId, slideIndex) {
+            const gallery = document.getElementById(galleryId);
+            const images = gallery.querySelectorAll('img');
+            const dots = gallery.querySelectorAll('.slider-dot');
+            
+            // Remove active class
+            images[currentSlides[galleryId]].classList.remove('active');
+            dots[currentSlides[galleryId]].classList.remove('active');
+            
+            // Set new slide
+            currentSlides[galleryId] = slideIndex;
+            
+            // Add active class to new slide
+            images[currentSlides[galleryId]].classList.add('active');
+            dots[currentSlides[galleryId]].classList.add('active');
+        }
+
+        // Auto-slide functionality
+        function autoSlide() {
+            changeSlide('profileGallery', 1);
+            changeSlide('brandGallery', 1);
+            changeSlide('hobbyGallery', 1);
+        }
+
+        // Auto-slide every 5 seconds
+        setInterval(autoSlide, 5000);
+
+        // Parallax scroll effect on header and floating circles
+        function handleParallax() {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('header');
+            const circles = document.querySelectorAll('.floating-circle');
+            
+            header.style.transform = 'translateY(' + scrolled * 0.5 + 'px)';
+            
+            circles.forEach((circle, index) => {
+                const speed = (index + 1) * 0.3;
+                circle.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+            });
+        }
+
+        window.addEventListener('scroll', handleParallax);
+
+        // Smooth scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create particles
+            createParticles();
+            
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Add floating animation to photo containers
+            const photoContainers = document.querySelectorAll('.photo-container');
+            photoContainers.forEach((container, index) => {
+                container.style.animation = `float ${4 + index}s ease-in-out infinite`;
+                container.style.animationDelay = `${index * 0.5}s`;
+            });
+
+            // Add shimmer effect to section titles on scroll
+            const sectionTitles = document.querySelectorAll('.section h2');
+            const titleObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideIn 0.8s ease-out';
+                    }
+                });
+            });
+
+            sectionTitles.forEach(title => titleObserver.observe(title));
+        });
+
+        // Removed click to enlarge functionality - causes image distortion
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Shooting stars animation trigger
+            function triggerShootingStar(starId) {
+                const star = document.getElementById(starId);
+                if (star) {
+                    star.style.animation = 'shootingStar 1s linear forwards';
+                    setTimeout(() => {
+                        star.style.animation = 'none';
+                    }, 1000);
+                }
+            }
+
+            // Random shooting stars
+            setInterval(() => {
+                const stars = ['shootingStar1', 'shootingStar2', 'shootingStar3'];
+                const randomStar = stars[Math.floor(Math.random() * stars.length)];
+                triggerShootingStar(randomStar);
+            }, 5000);
+
+            // Create more floating elements dynamically
+            const container = document.querySelector('.background-decoration');
+            
+            // Check if mobile device
+            const isMobile = window.innerWidth <= 768;
+            const emojiCount = isMobile ? 3 : 8; // Reduce emojis on mobile
+            
+            // Add more emojis floating around
+            const emojis = ['⭐', '✨', '🌟', '🎨', '🚀', '💡', '🎯', '🏆'];
+            for (let i = 0; i < emojiCount; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'floating-icon';
+                emoji.textContent = emojis[i];
+                emoji.style.cssText = `
+                    top: ${Math.random() * 80 + 10}%;
+                    left: ${Math.random() * 80 + 10}%;
+                    animation-delay: ${Math.random() * 8}s;
+                    animation-duration: ${Math.random() * 4 + 6}s;
+                    font-size: ${isMobile ? Math.random() * 10 + 15 : Math.random() * 15 + 20}px;
+                `;
+                container.appendChild(emoji);
+            }
+
+            // Disable parallax on mobile for better performance
+            if (isMobile) {
+                window.removeEventListener('scroll', handleParallax);
+            }
+
+            // Fix for iOS Safari - force reload images with alternative URLs
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            if (isIOS) {
+                const images = document.querySelectorAll('.gallery-slider img');
+                images.forEach(img => {
+                    const currentSrc = img.src;
+                    const fileId = currentSrc.match(/id=([^&]+)/)[1];
+                    
+                    // Try alternative Google Drive URL format for iOS
+                    img.onerror = function() {
+                        // Fallback 1: Try uc?export=view
+                        this.src = `https://drive.google.com/uc?export=view&id=${fileId}`;
+                        
+                        this.onerror = function() {
+                            // Fallback 2: Try lh3.googleusercontent
+                            this.src = `https://lh3.googleusercontent.com/d/${fileId}`;
+                            
+                            this.onerror = function() {
+                                // Fallback 3: Show error placeholder
+                                console.error('Failed to load image:', fileId);
+                            };
+                        };
+                    };
+                });
+            }
+        });
+    </script>
+</body>
+</html>
